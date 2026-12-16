@@ -174,6 +174,13 @@ em.warn{font-style:normal;font-weight:900;color:var(--pu-d);text-decoration:unde
 @media (prefers-reduced-motion:reduce){.must h3 .s i,.must h3 .pulse{animation:none}}
 .must li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--pu-l)}
 .must li:last-child{border:0}
+.must li.key{margin:4px -8px;padding:12px 8px;border:2px solid #E5484D;border-radius:12px;background:#FFF1F2;font-size:1.08em;animation:keyglow 1.6s ease-in-out infinite}
+.must li.key b{background:#E5484D}
+.must li.key mark{--hl:#FFC9CE}
+.must li.key .pop{display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+.must li.key .pop+.pop{animation-delay:.3s}
+.must li.key .star{font-style:normal;font-weight:800;color:#E5484D;font-size:.85em;white-space:nowrap;display:inline-block;animation:starblink 1.2s ease-in-out infinite}
+@keyframes keyglow{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}50%{box-shadow:0 0 0 5px rgba(229,72,77,.18),0 0 16px rgba(229,72,77,.35)}}
 .must li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pu);color:#fff;font-size:13px;margin-top:2px}
 
 /* worksheet */
@@ -378,7 +385,7 @@ textarea.t{min-height:130px;resize:vertical;line-height:1.7}
     <h3><span class="s"><i>★</i><i>★</i><i>★</i></span><span class="pulse">약속 다섯 가지</span></h3>
     <ul>
       <li><b>1</b><span><mark>지각 절대 금지.</mark> 9시까지 상영관 입장 완료</span></li>
-      <li><b>2</b><span>정해진 <mark>내 자리</mark>에 앉아요. <mark>자리를 바꾸면 성찰문을 써요</mark></span></li>
+      <li class="key"><b>2</b><span>정해진 <mark class="pop">내 자리</mark>에 앉아요. <mark class="pop">자리를 바꾸면 성찰문을 써요</mark> <em class="star">★ 꼭!</em></span></li>
       <li><b>3</b><span>상영 전에 화장실을 다녀와요</span></li>
       <li><b>4</b><span>관람 중 휴대폰은 꺼 두어요</span></li>
       <li><b>5</b><span>점심은 <mark>모둠과 함께</mark>, 14:00까지 <mark>4번 출구</mark> 버스 정류장 뒤쪽 광장으로 모여요</span></li>
