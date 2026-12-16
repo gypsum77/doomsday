@@ -680,7 +680,7 @@ function paintMySeat(){
 /* ---------- 구글 시트 연결 ----------
    깃허브 주소에서 열면 아래 API_URL(Apps Script 웹앱 주소 …/exec)로 보내요.
    Apps Script 주소에서 열면 google.script.run 을 그대로 써요. */
-var API_URL = '';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwr2aJ8V7XcTei4Yv_1ikoJqbRK3sq4oVQpJ8wDRHYv3s1dJViL9PVKuXOWUVVFWeAi/exec';
 function callApi(fn, arg, ok, fail){
   if(window.google&&google.script&&google.script.run){
     google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg); return true;
