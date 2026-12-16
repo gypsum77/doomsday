@@ -165,6 +165,13 @@ em.warn{font-style:normal;font-weight:900;color:var(--pu-d);text-decoration:unde
 .must{border:2px solid var(--pu);border-radius:14px;padding:16px;background:linear-gradient(#fff,var(--pu-t))}
 .must h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .must h3 .s{color:var(--pu);letter-spacing:-.1em}
+.must h3 .s i{display:inline-block;font-style:normal;animation:starblink 1.2s ease-in-out infinite}
+.must h3 .s i:nth-child(2){animation-delay:.4s}.must h3 .s i:nth-child(3){animation-delay:.8s}
+@keyframes starblink{0%,100%{transform:scale(1);opacity:1;text-shadow:none}
+  50%{transform:scale(1.35) rotate(12deg);opacity:.55;color:#B48CFF;text-shadow:0 0 8px rgba(139,92,246,.9),0 0 16px rgba(255,226,122,.8)}}
+.must h3 .pulse{display:inline-block;transform-origin:left center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.must h3 .s i,.must h3 .pulse{animation:none}}
 .must li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--pu-l)}
 .must li:last-child{border:0}
 .must li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pu);color:#fff;font-size:13px;margin-top:2px}
@@ -368,7 +375,7 @@ textarea.t{min-height:130px;resize:vertical;line-height:1.7}
 <section class="sec" id="must">
   <div class="sh deep"><span class="no">4</span><h2>꼭 기억해요</h2></div>
   <div class="must rv">
-    <h3><span class="s">★★★</span>약속 다섯 가지</h3>
+    <h3><span class="s"><i>★</i><i>★</i><i>★</i></span><span class="pulse">약속 다섯 가지</span></h3>
     <ul>
       <li><b>1</b><span><mark>지각 절대 금지.</mark> 9시까지 상영관 입장 완료</span></li>
       <li><b>2</b><span>정해진 <mark>내 자리</mark>에 앉아요. <mark>자리를 바꾸면 성찰문을 써요</mark></span></li>
