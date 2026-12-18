@@ -75,6 +75,8 @@ h3{font-size:18px;line-height:1.4;font-weight:900;letter-spacing:-.015em}
 .dl li+li{margin-top:5px}
 .dl li::before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:2px;background:var(--pu)}
 mark{background-color:transparent;background-image:linear-gradient(transparent 55%,var(--hl) 55%);background-repeat:no-repeat;background-size:0% 100%;color:inherit;font-weight:800;padding:0 2px;transition:background-size .65s cubic-bezier(.22,1,.36,1)}
+.ws-warn{margin:12px 0 18px;padding:12px 14px;border-radius:12px;background:#FFF4E5;border:2px solid #F5B65B;color:#6B3D00;font-size:15px;line-height:1.55}
+.ws-warn b{color:#8A4B00}.ws-warn ul{margin:6px 0 0;padding-left:20px}.ws-warn li{margin:3px 0}
 em.warn{font-style:normal;font-weight:900;color:var(--pu-d);text-decoration:underline 2px;text-underline-offset:4px}
 
 /* reveal */
@@ -356,6 +358,7 @@ textarea.t{min-height:130px;resize:vertical;line-height:1.7}
   <div id="loginBox" class="login card">
     <h3>학번과 이름을 넣으면 내 자리가 보여요</h3>
     <p style="color:var(--muted);font-size:14.5px;margin-top:-4px">한 번만 넣으면 맨 아래 활동지도 바로 열려요.</p>
+    <p class="note" style="margin:0 0 10px">⚠ 꼭 <b>내 학번과 내 이름</b>만 넣어요. 명렬표와 맞아야 들어갈 수 있어요.</p>
     <label class="f">학번 (5자리)
       <input class="t" id="sid" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예: 20315">
     </label>
@@ -413,6 +416,14 @@ textarea.t{min-height:130px;resize:vertical;line-height:1.7}
   <form id="ws" class="hide" autocomplete="off" onsubmit="return false">
     <div id="mySeat2" class="myseat hide"></div>
     <div class="me-bar"><span id="meText"></span><button type="button" class="btn ghost" id="logout" style="width:auto">다른 학생</button></div>
+    <div class="ws-warn" role="note">
+      <b>⚠ 활동지 쓰기 전에 꼭 읽어요</b>
+      <ul>
+        <li><b>내 학번과 내 이름</b>으로만 써요. 다른 친구 학번으로 들어가거나 내면 안 돼요.</li>
+        <li>활동지는 <b>처음 낸 기기</b>(휴대폰·태블릿·컴퓨터)에서만 고쳐서 다시 낼 수 있어요. 다른 기기에서는 낼 수 없으니 <b>한 기기로 끝까지</b> 써요.</li>
+        <li>누가 언제, 몇 번, 어느 기기로 냈는지 선생님 시트에 모두 남아요.</li>
+      </ul>
+    </div>
 
     <div class="q">
       <div class="qh"><span class="qn">1</span><h3>가장 기억에 남는 장면</h3></div>
@@ -668,6 +679,8 @@ fields.forEach(count);
 $$('#stars button').forEach(function(b){b.addEventListener('click',function(){state.stars=+b.dataset.v;paintStars();saveDraftSoon()})});
 function paintStars(){$$('#stars button').forEach(function(b){b.classList.toggle('on',+b.dataset.v<=state.stars)})}
 
+/* 이 기기 표시 (처음 낸 기기에서만 다시 낼 수 있게) */
+function devId(){var k='doomsday-dev',v='';try{v=localStorage.getItem(k)||'';if(!/^[a-z0-9]{8,40}$/.test(v)){v=(Math.random().toString(36).slice(2,12)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'');localStorage.setItem(k,v)}}catch(e){v=v||'nostore'+Date.now().toString(36)}return v}
 /* 초안 자동 저장 (이 기기) */
 function key(){return 'doomsday-ws-'+(state.user?state.user.sid:'')}
 var dt; function saveDraftSoon(){clearTimeout(dt);dt=setTimeout(saveDraft,400)}
@@ -723,7 +736,7 @@ function loadMySeat(){
     mySeat=(r&&r.hall&&HALLS[r.hall])?{hall:r.hall,row:r.row,no:r.no,demo:r.demo}:null;
     paintMySeat(); drawHall(mySeat?mySeat.hall:(u.cls<=4?'1관':'3관'));
   }
-  if(!callApi('getSeat',u.sid,done,function(){done(null)})){ // 미리보기: 예시 자리
+  if(!callApi('getSeat',{sid:u.sid,name:u.name},done,function(){done(null)})){ // 미리보기: 예시 자리
     setTimeout(function(){done({hall:u.cls<=4?'1관':'3관',row:'F',no:7,demo:true})},300);
   }
 }
@@ -738,11 +751,19 @@ $('#loginBtn').addEventListener('click',function(){
   if(!(cls>=1&&cls<=8)||!(no>=1)){$('#loginErr').textContent='학번을 다시 확인해 주세요. 반은 1~8반이에요.';return}
   if(!/^[가-힣]{2,5}$/.test(name)){$('#loginErr').textContent='이름을 한글로 정확히 써 주세요.';return}
   $('#loginErr').textContent='';
+  var lb=$('#loginBtn');
+  function go(){
   state.user={sid:sid,name:name,cls:cls,no:no};
   myClass=String(cls); drawHall(cls<=4?'1관':'3관');
   $('#meText').innerHTML=cls+'반 '+no+'번 <b>'+name+'</b> <small>('+sid+')</small>';
   loadDraft(); saveDraft(); show('#ws'); loadMySeat();
   $('#seat').scrollIntoView({behavior:'smooth'});
+  }
+  // 학번·이름이 명렬표와 맞는지 서버에서 확인해요
+  lb.disabled=true; lb.textContent='확인하는 중…';
+  function back(){lb.disabled=false;lb.textContent='내 자리 확인하기'}
+  if(!callApi('checkStudent',{sid:sid,name:name},function(r){back(); if(r&&r.ok) go(); else $('#loginErr').textContent=(r&&r.msg)||'학번과 이름을 다시 확인해 주세요.';},
+    function(){back(); $('#loginErr').textContent='확인하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';})){ back(); go(); }
 });
 $('#logout').addEventListener('click',function(){saveDraft();state.user=null;myClass=null;mySeat=null;paintMySeat();drawHall(curHall);$('#sid').value='';$('#sname').value='';show('#loginBox')});
 $('#editBtn').addEventListener('click',function(){show('#ws')});
@@ -770,14 +791,16 @@ $('#sendBtn').addEventListener('click',function(){
     oneLine:val('oneLine'),toMe:val('toMe'),
     paste:LOG.paste,leave:LOG.leave,
     minutes:Math.round((Date.now()-LOG.startedAt)/60000),
-    typedRate:totalLen?Math.round(totalTyped/totalLen*100):100
+    typedRate:totalLen?Math.round(totalTyped/totalLen*100):100,
+    dev:devId()
   };
   var b=$('#sendBtn'); b.disabled=true; b.textContent='보내는 중…';
   function ok(){b.disabled=false;b.textContent='활동지 제출하기';
     $('#doneText').textContent=data.cls+'반 '+data.no+'번 '+data.name+' 학생의 활동지가 선생님께 전달되었어요.';
     show('#doneBox'); $('#sheet').scrollIntoView({behavior:'smooth'})}
   function fail(e){b.disabled=false;b.textContent='활동지 제출하기';
-    $('#wsErr').textContent='제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. ('+(e&&e.message?e.message:e)+')'}
+    var m=e&&e.message?e.message:String(e);
+    $('#wsErr').textContent=/기기|명렬표|학번/.test(m)?'⚠ '+m:'제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. ('+m+')'}
   if(!callApi('submitSheet',data,ok,fail)){ // 미리보기(연결 주소가 없을 때)
     console.log('미리보기 제출', data); setTimeout(ok,500); toast('미리보기 모드: 시트에는 저장되지 않아요');
   }
