@@ -127,6 +127,25 @@ em.warn{font-style:normal;font-weight:900;color:var(--pu-d);text-decoration:unde
 .ride{display:flex;align-items:center;gap:10px;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--pu-t);font-weight:800}
 .ride svg{width:34px;height:34px;flex:none;stroke:var(--pu);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
+/* 야탑역 → CGV 길 안내 (누르면 펼쳐짐) */
+.way{margin-top:12px;border:2px solid var(--pu);border-radius:14px;overflow:hidden;background:#fff}
+.way summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 14px;background:var(--pu);color:#fff;font-weight:900;font-size:16.5px;line-height:1.35;cursor:pointer;list-style:none}
+.way summary::-webkit-details-marker{display:none}
+.way summary:focus-visible{outline-color:var(--ink);outline-offset:-4px}
+.way summary svg{width:24px;height:24px;flex:none;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.way summary .go{margin-left:auto;flex:none;background:#fff;color:var(--pu-d);border-radius:99px;padding:2px 12px;font-size:13.5px}
+.way .c{display:none}
+.way[open] .c{display:inline}
+.way[open] .o{display:none}
+.wayin{padding:16px 14px}
+.wayin .route{padding:9px 12px;border-radius:10px;background:var(--pu-t);color:var(--pu-d);font-weight:800;font-size:14.5px;text-align:center}
+.wayin ol>li{margin-top:18px}
+.wayin .wt{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.wayin .wt i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pu);color:#fff;font-style:normal;font-weight:900;font-size:14px}
+.wayin .wt b{color:#C0264B;font-weight:900}
+.wayin img{width:100%;height:auto;margin-top:10px;border-radius:10px;background:#F7F5FB}
+.wayin .ws-warn{margin:18px 0 0}
+
 /* seats */
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;border:2px solid var(--pu-l);background:#fff;border-radius:12px;padding:8px 10px;font-weight:900;color:var(--pu-d);text-align:center;line-height:1.35}
@@ -349,6 +368,20 @@ textarea.t{min-height:130px;resize:vertical;line-height:1.7}
     <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
     <span>야탑역에서 내려 CGV 야탑 로비로 바로 가요</span>
   </div>
+  <details class="way" id="way">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>야탑역에서 CGV야탑 찾아가기</span><span class="go"><span class="o">사진 보기</span><span class="c">닫기</span></span></summary>
+    <div class="wayin">
+      <p class="route">야탑역 버스 정류장 하차 → 지하철 1번 출입구 → 연결통로 → CGV야탑</p>
+      <ol>
+        <li><p class="wt"><i>1</i><span>버스에서 내려 <b>야탑역 1번 출입구</b>로 내려가요</span></p>
+          <img src="way1.jpg" width="1088" height="815" loading="lazy" alt="야탑역 1번 출입구 사진. 계단 쪽으로 내려가라는 빨간 화살표가 있어요"></li>
+        <li><p class="wt"><i>2</i><span>지하에서 <b>"← 연결통로" 표지판</b>을 찾아 화살표 방향(왼쪽)으로 걸어가요</span></p>
+          <img src="way2.jpg" width="1088" height="815" loading="lazy" alt="야탑역 지하 사진. 연결통로, 성남종합버스터미널, 홈플러스, CGV야탑, 테마폴리스가 적힌 표지판과 왼쪽 화살표가 있어요"></li>
+        <li><p class="wt"><i>3</i><span>연결통로를 따라가면 <b>CGV야탑(테마폴리스 지하 2층)</b>에 도착해요</span></p></li>
+      </ol>
+      <p class="ws-warn">지하철을 타는 것이 아니에요. <b>개찰구는 통과하지 않아요.</b></p>
+    </div>
+  </details>
 </section>
 
 <!-- 3. 좌석 -->
